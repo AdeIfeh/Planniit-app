@@ -239,6 +239,17 @@ body.typing .bnav{display:none!important}
 @media(max-width:760px){body.typing .shell{padding-bottom:calc(var(--kb,0px) + min(46vh,380px))}}
 .menu .mi{position:relative}.menu .mi>button:first-child{padding-right:52px}
 .menu .mi .tip{position:absolute;right:14px;top:50%;transform:translateY(-50%);margin:0;width:26px;height:26px;font-size:14px;z-index:2}
+
+/* r21: quick tour */
+#guide .modal{max-width:440px;padding:22px 24px 20px;text-align:center;position:relative}
+#guide .gx{position:absolute;right:10px;top:8px;border:0;background:transparent;font-size:30px;line-height:1;color:#6B6D8F;width:44px;height:44px;border-radius:50%}
+#guide .gbar{height:5px;background:#E6E4F5;border-radius:9px;margin:6px 44px 6px 0;overflow:hidden}#guide .gbar i{display:block;height:100%;width:0;background:#4A44B8;border-radius:9px;transition:width .5s ease}
+#guide .gstep{font-size:13px;color:#6B6D8F;text-align:left;margin-bottom:6px}
+#guide .gvis{background:#F4F2FC;border-radius:16px;padding:6px;margin:6px 0 12px}#guide .gvis svg{width:100%;height:auto;max-height:120px;display:block}
+#guide h3{font:600 25px/1.2 Georgia,serif;margin:6px 0 8px;color:#15173A}#guide p{color:#4B4D6E;font-size:16.5px;line-height:1.5;margin:0 0 4px;min-height:100px}
+#guide .actions{justify-content:center;margin-top:12px;flex-wrap:wrap}#guide .g2 .btn{font-size:15px}
+#guide #gVideo{display:inline-block;margin-top:10px}
+@media(prefers-reduced-motion:reduce){#guide .gbar i{transition:none}}
 </style></head>
 <body>
 <div class="lock" id="lockScreen">
@@ -347,8 +358,6 @@ body.typing .bnav{display:none!important}
       <div class="actions" style="margin-top:4px"><button type="button" class="btn primary" id="newPlan" data-newplan="">Start a new plan</button></div>
     </div>
     <div class="card span-12">
-      <label class="label" for="userName">What should I call you? (optional)</label>
-      <input id="userName" maxlength="30" placeholder="Your first name" style="margin-bottom:14px" autocomplete="given-name">
       <label class="label" for="commitment">My personal commitment</label>
       <p class="small" style="margin:4px 0 8px">One sentence about what you are committing to.</p>
       <input id="commitment" data-ai="commitment" placeholder="e.g. I will invest in my future, one intentional day at a time.">
@@ -567,6 +576,7 @@ body.typing .bnav{display:none!important}
 <section class="view" id="more">
   <div class="head"><div><h2>More</h2><p class="sub">Reviews, finance, reminders and your saved copies.</p></div></div>
   <div class="menu"><button type="button" data-go="review"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#4A44B8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h10"/></svg><div><b>This week</b><span>Look back and plan next week</span></div></button><button type="button" data-go="monthly"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#4A44B8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5zM5 9h14"/></svg><div><b>This month</b><span>Rate your month and set a focus</span></div></button><button type="button" data-go="progress"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#4A44B8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><div><b>My progress report</b><span>See how far you have come. Download as PDF or Word</span></div></button><button type="button" data-go="money"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#4A44B8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg><div><b>Finance</b><span>Your monthly budget and your savings</span></div></button><button type="button" data-go="time"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#4A44B8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Phone time calculator</b><span>See what scrolling adds up to</span></div></button><button type="button" data-go="reminders"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#4A44B8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0-6 6c0 6-2 7-2 7h16s-2-1-2-7a6 6 0 0 0-6-6zM10 20a2 2 0 0 0 4 0"/></svg><div><b>Daily reminder and nudges</b><span>So you never forget to plan your day</span></div></button><button type="button" data-go="backup"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#4A44B8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><div><b>Save or restore my planner</b><span>Keep a copy safe, or bring your planner back</span></div></button><button type="button" data-go="about"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#4A44B8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v.01M12 11v5M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></svg><div><b>How Planniit works</b><span>A short guide, privacy and how to install it</span></div></button><button type="button" data-go="tour"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#4A44B8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 9l5 3-5 3z"/></svg><div><b>Quick tour</b><span>Four short steps to get started</span></div></button></div>
+  <div class="card" style="margin-top:14px"><label class="label" for="userName">Your name (optional)</label><input id="userName" maxlength="30" placeholder="Your first name" autocomplete="given-name"><p class="small" style="margin:8px 0 0">Used only for your greetings. It stays on your phone. Leave it empty if you prefer.</p></div>
 </section>
 
 <section class="view" id="reminders">
@@ -677,6 +687,15 @@ body.typing .bnav{display:none!important}
   <div class="tdots" id="tourDots"></div>
   <div id="tourBody"></div>
   <div class="actions" id="tourBtns"></div>
+</div></div>
+<div class="overlay" id="guide"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="gTitle">
+  <button type="button" class="gx" id="gClose" aria-label="Close tour">&times;</button>
+  <div class="gbar"><i id="gFill"></i></div><div class="gstep" id="gStep"></div>
+  <div class="gvis" id="gVis" aria-hidden="true"></div>
+  <h3 id="gTitle"></h3><p id="gText"></p>
+  <div class="actions"><button type="button" class="btn" id="gBack">Back</button><button type="button" class="btn primary" id="gNext">Next</button></div>
+  <div class="actions g2"><button type="button" class="btn" id="gGo"></button><button type="button" class="btn" id="gPlay">Watch the tour</button></div>
+  <a class="link" id="gVideo" href="#" target="_blank" rel="noopener" style="display:none">Watch the video</a>
 </div></div>
 <div class="overlay" id="calSheet"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="calTitle">
   <h3 id="calTitle">Add to my calendar</h3>
@@ -800,7 +819,7 @@ const SEGS={plan:[['plan','Areas and tasks'],['vision','My goals']],learn:[['ski
 const lastIn={};
 function groupOf(id){for(const g in GROUPS)if(GROUPS[g].indexOf(id)>=0)return g;return 'home'}
 function nav(id){
-  if(id==='tour'){openTour(0);return}
+  if(id==='tour'){openGuide(0);return}
   clearMsgs();const g=groupOf(id);lastIn[g]=id;
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
   document.querySelectorAll('.bnav button').forEach(b=>b.classList.toggle('active',b.dataset.group===g));
@@ -2203,7 +2222,8 @@ function renderPlan(){
       `<div class="card tcard"><div class="label">${inbox?'Tasks':(ps.length?esc(aw(a.name).loose):'Quick tasks')}</div>${taskBlock(loose)}${addForm('task',inbox?'Add a task':aw(a.name).tph,inbox?'inbox':aid)}</div>`;return}
   const p=projById(planSt.id),a=areaById(p.area),ts=data.tasks.filter(t=>t.project===p.id);
   b.innerHTML=`<button type="button" class="back" data-planback="${p.area}">&larr; ${a?esc(a.name):'Back'}</button><div class="thead" style="padding-top:0"><div class="date"><span class="dot" style="background:${areaColor(p.area)}"></span> ${esc(aw(a?a.name:'').one.replace(/^./,c=>c.toUpperCase()))}</div><h2>${esc(p.name)}</h2><div class="plinks"><button type="button" class="link" data-rename="project" data-id="${p.id}">Rename or delete</button><button type="button" class="link" data-projdone="${p.id}">${p.done?'Reopen this '+aw(a?a.name:'').one:'Mark this '+aw(a?a.name:'').one+' complete'}</button></div></div><div class="card tcard"><div class="label">Steps</div>${taskBlock(ts,'No steps yet. Add the first small step below.')}${addForm('task','Add a step',p.area,p.id)}</div>`}
-$('userName').onchange=()=>{data.settings.name=val('userName').slice(0,30);persist()};
+$('userName').oninput=()=>{data.settings.name=val('userName').trim().slice(0,30);persist()};
+function syncName(){set('userName',(data.settings&&data.settings.name)||'')}
 function loadDailyForm(){const date=val('dailyDate')||today(),d=data.daily.find(x=>x.date===date);
   if(d&&d.focus==='My day'&&!d.meaning){$('dailyFocus').value=$('dailyFocus').options[0].value;$('dailyFocus').dispatchEvent(new Event('change'));set('extraTask',d.extra||'');set('dailyMeaning','');taskState=d.tasks.map(x=>({...x}))}
   else if(d){const sel=$('dailyFocus');if([...sel.options].some(o=>o.value===d.focus||o.text===d.focus)){sel.value=[...sel.options].find(o=>o.value===d.focus||o.text===d.focus).value}else{sel.value=OTHER;sel.dispatchEvent(new Event('change'));set('dailyFocusOther',d.focus||'')}
@@ -2222,13 +2242,14 @@ function renderTour(){
   if(tourStep===0){h='<h3>Welcome to Planniit</h3><p>Your calm planner for any season of life. Plan your day in the morning, tick things off as you go, and see how far you got by evening.</p>';btn='<button class="btn primary" data-tour="next">Show me how</button><button class="btn" data-tour="skip">Skip</button>'}
   else if(tourStep===1){h='<h3>Three simple moves</h3><div class="tsteps"><div><b>1</b><span><strong>Plan.</strong> Choose three things that matter today.</span></div><div><b>2</b><span><strong>Do.</strong> Tick them off as you go.</span></div><div><b>3</b><span><strong>Close.</strong> See how far you got, and set up tomorrow.</span></div></div>';btn='<button class="btn primary" data-tour="next">Next</button>'}
   else if(tourStep===2){h='<h3>What should we call you?</h3><p>This is optional. It only stays on your phone.</p><div class="field" style="margin:14px 0 0"><input id="tourName" maxlength="30" placeholder="Your first name" autocomplete="given-name" value="'+esc(data.settings.name||'')+'" style="text-align:center"></div>';btn='<button class="btn primary" data-tour="next">Next</button>'}
-  else{h='<h3>Ready for your first day?</h3><p>It takes about two minutes. You can change anything later.</p>';btn='<button class="btn primary" data-tour="plan">Plan my first day</button><button class="btn" data-tour="big">Plan something bigger</button><button class="btn" data-tour="skip">Look around first</button>'}
+  else{h='<h3>Ready for your first day?</h3><p>It takes about two minutes. You can change anything later.</p>';btn='<button class="btn primary" data-tour="plan">Plan my first day</button><button class="btn" data-tour="big">Plan something bigger</button><button class="btn" data-tour="guide">Take the quick tour</button><button class="link" data-tour="skip" style="width:100%">Look around first</button>'}
   B.innerHTML=h;A.innerHTML=btn;if(tourStep===2)setTimeout(()=>{const i=$('tourName');if(i)i.focus()},50)}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-tour]');if(!t)return;const k=t.dataset.tour;
-  if(k==='next'){if(tourStep===2){const n=($('tourName').value||'').trim();if(n){data.settings.name=n;persist()}}tourStep++;renderTour()}
+  if(k==='next'){if(tourStep===2){const n=($('tourName').value||'').trim();if(n){data.settings.name=n.slice(0,30);persist();syncName()}}tourStep++;renderTour()}
   else if(k==='skip')closeTour(true);
   else if(k==='plan'){closeTour(true);nav('daily')}
-  else if(k==='big'){closeTour(true);openPlan('')}});
+  else if(k==='big'){closeTour(true);openPlan('')}
+  else if(k==='guide'){closeTour(true);openGuide(0)}});
 function maybeTour(){if(!document.body.classList.contains('unlocked'))return;if(data.settings&&data.settings.tourDone)return;if(data.daily.length||data.tasks.length||data.skills.length){data.settings.tourDone=true;persist();return}openTour(0)}
 /* ---------- tooltips ---------- */
 const tipPop=document.createElement('div');tipPop.id='tipPop';tipPop.setAttribute('role','tooltip');document.body.appendChild(tipPop);let tipEl=null;
@@ -2346,4 +2367,51 @@ if(data.vision.start){const n=Math.floor((new Date(today()+'T00:00')-new Date(da
   setVV()})();
 const MENU_TIPS={review:'A short look back at your week: what went well, what got in your way, and what to change.',monthly:'Once a month, rate how it went and pick one focus for next month. Your numbers fill in for you.',progress:'A summary of your days, learning and savings. You can download it as a PDF or Word file.',money:'Your monthly budget (money in, money out) and your savings. Planniit never touches real money and never converts currencies.',time:'Type how long you scroll each day and see what it adds up to over a year.',reminders:'A calendar reminder, or a nudge when you open the app. Everything stays on your phone.',backup:'Planniit keeps your data only on this phone. Save a copy now and then so you can restore it on a new phone.',about:'A short guide, how your privacy works, and how to put Planniit on your home screen.'};
 document.querySelectorAll('.menu button[data-go]').forEach(b=>{const t=MENU_TIPS[b.dataset.go];if(!t)return;const w=document.createElement('div');w.className='mi';b.parentNode.insertBefore(w,b);w.appendChild(b);const i=document.createElement('button');i.type='button';i.className='tip';i.dataset.tip=t;i.setAttribute('aria-label','What is this?');i.textContent='i';w.appendChild(i)});
+
+/* ---------- quick tour (section by section) ---------- */
+const TOUR_VIDEO_URL='';
+const GV={
+ hi:'<svg viewBox="0 0 300 110"><rect x="40" y="26" width="90" height="62" rx="12" fill="#fff" stroke="#D9D6F0"/><rect x="105" y="18" width="90" height="62" rx="12" fill="#fff" stroke="#D9D6F0"/><rect x="170" y="30" width="90" height="62" rx="12" fill="#fff" stroke="#D9D6F0"/><circle cx="215" cy="52" r="14" fill="none" stroke="#4A44B8" stroke-width="5" stroke-dasharray="60 30"/><rect x="120" y="36" width="50" height="6" rx="3" fill="#C9C5EC"/><rect x="120" y="50" width="36" height="6" rx="3" fill="#E1DEF5"/><rect x="56" y="44" width="40" height="6" rx="3" fill="#E1DEF5"/></svg>',
+ ring:'<svg viewBox="0 0 300 110"><circle cx="70" cy="55" r="34" fill="none" stroke="#E1DEF5" stroke-width="9"/><circle cx="70" cy="55" r="34" fill="none" stroke="#4A44B8" stroke-width="9" stroke-linecap="round" stroke-dasharray="145 70" transform="rotate(-90 70 55)"/><text x="70" y="61" text-anchor="middle" font-size="18" font-family="Georgia,serif" fill="#15173A">2/3</text><g fill="none" stroke="#4A44B8" stroke-width="2.5"><rect x="130" y="25" width="18" height="18" rx="5"/><rect x="130" y="50" width="18" height="18" rx="5"/><rect x="130" y="75" width="18" height="18" rx="5"/></g><path d="M134 34l4 4 7-8M134 59l4 4 7-8" stroke="#4A44B8" stroke-width="2.5" fill="none"/><rect x="158" y="30" width="110" height="7" rx="3.5" fill="#C9C5EC"/><rect x="158" y="55" width="86" height="7" rx="3.5" fill="#C9C5EC"/><rect x="158" y="80" width="98" height="7" rx="3.5" fill="#E1DEF5"/></svg>',
+ areas:'<svg viewBox="0 0 300 110"><g><rect x="22" y="16" width="76" height="26" rx="13" fill="#fff" stroke="#D9D6F0"/><circle cx="38" cy="29" r="5" fill="#4A44B8"/><rect x="108" y="16" width="76" height="26" rx="13" fill="#fff" stroke="#D9D6F0"/><circle cx="124" cy="29" r="5" fill="#3FA37A"/><rect x="194" y="16" width="84" height="26" rx="13" fill="#fff" stroke="#D9D6F0"/><circle cx="210" cy="29" r="5" fill="#C9892B"/></g><rect x="22" y="56" width="256" height="14" rx="7" fill="#fff" stroke="#E1DEF5"/><rect x="22" y="78" width="200" height="14" rx="7" fill="#fff" stroke="#E1DEF5"/></svg>',
+ bar:'<svg viewBox="0 0 300 110"><rect x="24" y="20" width="252" height="14" rx="7" fill="#E1DEF5"/><rect x="24" y="20" width="150" height="14" rx="7" fill="#4A44B8"/><g fill="#C9C5EC"><rect x="24" y="52" width="170" height="9" rx="4.5"/><rect x="24" y="72" width="120" height="9" rx="4.5"/><rect x="24" y="92" width="210" height="9" rx="4.5"/></g><g fill="#4A44B8"><rect x="24" y="52" width="96" height="9" rx="4.5"/><rect x="24" y="72" width="40" height="9" rx="4.5"/><rect x="24" y="92" width="150" height="9" rx="4.5"/></g></svg>',
+ chips:'<svg viewBox="0 0 300 110"><g fill="#fff" stroke="#D9D6F0"><rect x="22" y="18" width="70" height="26" rx="13"/><rect x="100" y="18" width="92" height="26" rx="13"/><rect x="200" y="18" width="78" height="26" rx="13"/><rect x="22" y="52" width="88" height="26" rx="13"/></g><rect x="30" y="29" width="54" height="5" rx="2.5" fill="#C9C5EC"/><rect x="110" y="29" width="72" height="5" rx="2.5" fill="#4A44B8"/><rect x="210" y="29" width="58" height="5" rx="2.5" fill="#C9C5EC"/><rect x="32" y="63" width="68" height="5" rx="2.5" fill="#C9C5EC"/><rect x="22" y="90" width="256" height="8" rx="4" fill="#E1DEF5"/><rect x="22" y="90" width="120" height="8" rx="4" fill="#4A44B8"/></svg>',
+ book:'<svg viewBox="0 0 300 110"><rect x="40" y="14" width="64" height="84" rx="6" fill="#4A44B8"/><rect x="48" y="24" width="40" height="5" rx="2.5" fill="#fff" opacity=".8"/><rect x="118" y="14" width="64" height="84" rx="6" fill="#8D88D6"/><rect x="196" y="14" width="64" height="84" rx="6" fill="#C9C5EC"/><rect x="40" y="104" width="220" height="3" rx="1.5" fill="#E1DEF5"/><rect x="40" y="104" width="130" height="3" rx="1.5" fill="#4A44B8"/></svg>',
+ coins:'<svg viewBox="0 0 300 110"><rect x="26" y="44" width="38" height="50" rx="6" fill="#3FA37A"/><rect x="74" y="24" width="38" height="70" rx="6" fill="#3FA37A" opacity=".55"/><rect x="132" y="58" width="38" height="36" rx="6" fill="#C9892B"/><rect x="180" y="40" width="38" height="54" rx="6" fill="#C9892B" opacity=".55"/><circle cx="256" cy="40" r="20" fill="#fff" stroke="#4A44B8" stroke-width="3"/><path d="M256 30v20M250 36h9a4 4 0 010 8h-9" stroke="#4A44B8" stroke-width="2.5" fill="none"/></svg>',
+ cal:'<svg viewBox="0 0 300 110"><g fill="#E1DEF5">'+[0,1,2].map(r=>[0,1,2,3,4,5,6].map(c=>'<circle cx="'+(48+c*34)+'" cy="'+(24+r*28)+'" r="9"'+((r*7+c)%3===0?' fill="#4A44B8"':'')+'/>').join('')).join('')+'</g><rect x="48" y="96" width="210" height="6" rx="3" fill="#C9C5EC"/></svg>',
+ bars:'<svg viewBox="0 0 300 110"><g fill="#4A44B8"><rect x="34" y="70" width="28" height="30" rx="5" opacity=".4"/><rect x="76" y="56" width="28" height="44" rx="5" opacity=".55"/><rect x="118" y="62" width="28" height="38" rx="5" opacity=".7"/><rect x="160" y="40" width="28" height="60" rx="5" opacity=".85"/><rect x="202" y="28" width="28" height="72" rx="5"/></g><path d="M40 62L90 48 132 54 174 32 218 20" stroke="#3FA37A" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+ bell:'<svg viewBox="0 0 300 110"><path d="M150 18c-18 0-28 14-28 32v14l-10 14h76l-10-14V50c0-18-10-32-28-32z" fill="#4A44B8"/><circle cx="150" cy="96" r="7" fill="#8D88D6"/><rect x="40" y="44" width="52" height="7" rx="3.5" fill="#C9C5EC"/><rect x="208" y="44" width="52" height="7" rx="3.5" fill="#C9C5EC"/><rect x="52" y="62" width="40" height="7" rx="3.5" fill="#E1DEF5"/><rect x="208" y="62" width="40" height="7" rx="3.5" fill="#E1DEF5"/></svg>',
+ save:'<svg viewBox="0 0 300 110"><rect x="100" y="12" width="46" height="86" rx="9" fill="#fff" stroke="#4A44B8" stroke-width="3"/><path d="M123 38v26M113 54l10 10 10-10" stroke="#4A44B8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="170" y="40" width="64" height="46" rx="8" fill="#E1DEF5"/><path d="M186 63l8 8 16-16" stroke="#3FA37A" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ check:'<svg viewBox="0 0 300 110"><circle cx="150" cy="55" r="38" fill="#E1DEF5"/><circle cx="150" cy="55" r="38" fill="none" stroke="#4A44B8" stroke-width="6"/><path d="M132 56l13 13 24-28" stroke="#4A44B8" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+const GUIDE=[
+ {t:'Welcome to Planniit',v:'hi',p:'A calm place to plan your day, your goals and your money, and to see how far you have come. Take a minute to see what each part does.'},
+ {t:'Today',v:'ring',go:'dashboard',l:'Open Today',p:'Your home base. Plan three things that matter, tick them off as you go, and close the day with a short note. At night, set up tomorrow in two minutes.'},
+ {t:'Plan: areas and tasks',v:'areas',go:'plan',l:'Open Plan',p:'Areas are the parts of your life, like Work, Health or Finance. Each one holds your goals and quick tasks. Choose which ones go into today.'},
+ {t:'My goals and plans',v:'bar',go:'vision',l:'Open My goals',p:'Plan any stretch of time, from one month to five years, for your life, money, health or anything else. Run several plans at once and see how far along each one is.'},
+ {t:'Learn',v:'chips',go:'skills',l:'Open Learn',p:'Say what you want to learn today, note how long you practised, and watch what you build over time.'},
+ {t:'Books',v:'book',go:'books',l:'Open Books',p:'Keep the books you want to read, are reading and have finished. Add the pages you read and watch each book fill up.'},
+ {t:'Finance',v:'coins',go:'money',l:'Open Finance',p:'A simple monthly budget (money in, money out) and your savings. Planniit never touches real money.'},
+ {t:'This week and this month',v:'cal',go:'review',l:'Open This week',p:'A short look back each week and each month: what went well, what got in the way, and one focus for next time.'},
+ {t:'My progress report',v:'bars',go:'progress',l:'Open my report',p:'See how far you have come, day by day. Download it as a PDF or Word file whenever you like.'},
+ {t:'Reminders and nudges',v:'bell',go:'reminders',l:'Open reminders',p:'A friendly nudge in the morning and a check-in in the evening, or a repeating reminder in your calendar.'},
+ {t:'Keep a copy',v:'save',go:'backup',l:'Open backup',p:'Your data lives only on this phone, which is what keeps it private. Save a copy now and then, so you can restore it on a new phone.'},
+ {t:'You are ready',v:'check',go:'daily',l:'Plan my day',p:'Start with one small plan for today. You can replay this tour any time from More.'}];
+let gIdx=0,gTimer=null,gPlaying=false;
+function gStop(){clearTimeout(gTimer);gTimer=null;gPlaying=false;const b=$('gPlay');if(b)b.textContent='Watch the tour'}
+function gShow(i){gIdx=Math.max(0,Math.min(GUIDE.length-1,i));const g=GUIDE[gIdx];
+  $('gVis').innerHTML=GV[g.v]||'';$('gTitle').textContent=g.t;$('gText').textContent=g.p;$('gStep').textContent=(gIdx+1)+' of '+GUIDE.length;
+  $('gFill').style.width=((gIdx+1)/GUIDE.length*100)+'%';
+  $('gBack').style.visibility=gIdx?'visible':'hidden';$('gNext').textContent=gIdx===GUIDE.length-1?'Done':'Next';
+  const go=$('gGo');go.style.display=g.go?'':'none';go.textContent=g.l||'';go.dataset.to=g.go||'';
+  const v=$('gVideo');if(TOUR_VIDEO_URL){v.href=TOUR_VIDEO_URL;v.style.display=''}
+  clearTimeout(gTimer);if(gPlaying)gTimer=setTimeout(()=>{if(gIdx<GUIDE.length-1)gShow(gIdx+1);else gStop()},7000)}
+function openGuide(i){gStop();$('guide').classList.add('show');gShow(i||0)}
+function closeGuide(){gStop();$('guide').classList.remove('show')}
+$('gClose').onclick=closeGuide;
+$('gBack').onclick=()=>{gStop();gShow(gIdx-1)};
+$('gNext').onclick=()=>{if(gIdx>=GUIDE.length-1){closeGuide();return}const was=gPlaying;gShow(gIdx+1);gPlaying=was};
+$('gPlay').onclick=()=>{if(gPlaying){gStop();return}gPlaying=true;$('gPlay').textContent='Pause';if(gIdx>=GUIDE.length-1)gIdx=0;gShow(gIdx)};
+$('gGo').onclick=()=>{const to=$('gGo').dataset.to;closeGuide();if(to)nav(to)};
+document.addEventListener('keydown',e=>{if(!$('guide').classList.contains('show'))return;if(e.key==='Escape')closeGuide();else if(e.key==='ArrowRight'){gStop();gShow(gIdx+1)}else if(e.key==='ArrowLeft'){gStop();gShow(gIdx-1)}});
+$('guide').addEventListener('click',e=>{if(e.target===$('guide'))closeGuide()});
 </script></body></html>
